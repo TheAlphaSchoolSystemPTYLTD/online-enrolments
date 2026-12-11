@@ -14,6 +14,8 @@
 
     TASS v54.0 - Add validation for `m_p1_sex`, `f_p2_sex` against m_name and f_name or their name tokens.
 
+    TASS v2027.01.100 - Add optional fields `slote_ascl2025_code`, `mlote_ascl2025_code` and `flote_ascl2025_code` for 8 digit ASCL 2025 language codes. `slote_code`, `mlote_code` and `flote_code` values longer than 4 characters are now rejected instead of being truncated.
+
 * **Version:**
 
   1
@@ -114,11 +116,17 @@
 
     `focc_code [string]` - MCEECDYA Father Occupation Group
 
-    `slote_code [string]` - MCEECDYA Student Language other than English Code
+    `slote_code [string]` - MCEECDYA Student Language other than English Code - Length must be between 1 and 4 Characters. Values longer than 4 characters are rejected
 
-    `mlote_code [string]` - MCEECDYA Mother Language other than English Code
+    `slote_ascl2025_code [string]` - MCEECDYA Student Language other than English Code (ASCL 2025, 8 digit) - Length must be 8 Characters and be a valid ASCL 2025 language code
 
-    `flote_code [string]` - MCEECDYA Father Language other than English Code
+    `mlote_code [string]` - MCEECDYA Mother Language other than English Code - Length must be between 1 and 4 Characters. Values longer than 4 characters are rejected
+
+    `mlote_ascl2025_code [string]` - MCEECDYA Mother Language other than English Code (ASCL 2025, 8 digit) - Length must be 8 Characters and be a valid ASCL 2025 language code
+
+    `flote_code [string]` - MCEECDYA Father Language other than English Code - Length must be between 1 and 4 Characters. Values longer than 4 characters are rejected
+
+    `flote_ascl2025_code [string]` - MCEECDYA Father Language other than English Code (ASCL 2025, 8 digit) - Length must be 8 Characters and be a valid ASCL 2025 language code
 
     `scob_code [string]` - MCEECDYA Student Country of Birth
 
@@ -398,6 +406,16 @@
     `f_p2_sex` supplied but `f_name` or father name tokens is/are not supplied
     ```javascript
       "__msg": "[strPositionLabels.fatherLabel] Gender must be empty string."
+    ```
+
+    `slote_code`, `mlote_code` or `flote_code` is longer than 4 characters
+    ```javascript
+      "__msg": "[field_name] cannot be longer than 4 characters."
+    ```
+
+    `slote_ascl2025_code`, `mlote_ascl2025_code` or `flote_ascl2025_code` is not 8 characters or is not a valid ASCL 2025 language code
+    ```javascript
+      "__msg": "[field_name] is invalid"
     ```
 
 * **Sample Parameters:**
